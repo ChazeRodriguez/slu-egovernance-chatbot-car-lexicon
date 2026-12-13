@@ -795,7 +795,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
-  /* macOS Browser Window Top Bar (Canva EAG-QJ6Vos4 Image 1) */
+  /* Compact macOS Top Chrome + Integrated Pill Nav */
   .window-chrome {
     background: var(--chrome-bg);
     border-bottom: 2px solid var(--border);
@@ -805,36 +805,65 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  .mac-dots { display: flex; align-items: center; gap: 0.45rem; }
-  .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+  .chrome-left { display: flex; align-items: center; gap: 0.75rem; }
+  .mac-dots { display: flex; align-items: center; gap: 0.42rem; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
   .dot.r { background: #FF5F57; }
   .dot.y { background: #FEBC2E; }
   .dot.g { background: #28C840; }
-  .url-pill {
-    flex: 1;
-    max-width: 440px;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 999px;
-    padding: 0.28rem 1rem;
+  .brand-mini {
     font-family: var(--mono-font);
     font-size: 0.74rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.2rem;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0.36rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 700;
     color: var(--text-muted);
-    text-align: center;
+    cursor: pointer;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--slu-navy);
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] .tab-btn[aria-selected="true"] {
+    background: var(--accent-coral);
+    color: #FFFFFF;
   }
   .theme-toggle {
     background: var(--surface);
     color: var(--text-primary);
     border: 2px solid var(--accent-coral);
     border-radius: 999px;
-    padding: 0.28rem 0.9rem;
+    padding: 0.28rem 0.85rem;
     font-family: var(--mono-font);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -842,127 +871,54 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .theme-toggle:hover { background: var(--accent-coral); color: #FFFFFF; }
 
-  /* Editorial Hero Header */
-  header {
-    padding: 1.35rem 2rem 1.15rem;
-    max-width: 1440px;
+  main {
+    flex: 1;
     width: 100%;
+    max-width: 1120px;
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 2rem;
   }
-  .hero-left { flex: 1.1; min-width: 280px; }
-  .mono-kicker {
-    font-family: var(--mono-font);
-    font-size: 0.76rem;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    max-width: 580px;
+  .chat-shell { max-width: 820px; margin: 0 auto; }
+  .tab-panel[hidden] { display: none; }
+
+  /* Minimal Centered Chat Hero */
+  .hero-simple {
+    text-align: center;
+    margin-bottom: 1.15rem;
   }
-  .hero-subline {
-    font-family: var(--mono-font);
-    font-size: 0.71rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 0.45rem;
-  }
-  .hero-right { text-align: right; flex: 1; min-width: 280px; }
   .hero-display {
-    font-size: 2.05rem;
+    font-size: 1.9rem;
     font-weight: 300;
     letter-spacing: -0.02em;
-    line-height: 1.08;
+    line-height: 1.12;
     color: var(--text-primary);
   }
   .hero-display strong {
     font-weight: 900;
     font-style: italic;
     letter-spacing: -0.04em;
-    color: var(--text-primary);
   }
   [data-theme="dark"] .hero-display strong {
     color: #FFFFFF;
     text-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
   }
-  .header-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; margin-top: 0.75rem; }
-  .h-badge {
-    background: var(--surface);
-    border: 1.5px solid var(--text-primary);
-    color: var(--text-primary);
-    padding: 0.25rem 0.72rem;
-    border-radius: 6px;
+  .hero-sub {
     font-family: var(--mono-font);
-    font-size: 0.71rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-size: 0.73rem;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-  }
-  .h-badge.gold {
-    background: #FCE7F3;
-    border: 2px solid #DB2777;
-    color: #831843;
-  }
-  [data-theme="dark"] .h-badge { border-color: var(--border-strong); color: #F8FAFC; }
-  [data-theme="dark"] .h-badge.gold { background: #831843; border-color: #EC4899; color: #FFFFFF; }
-
-  .nav-tabs {
-    background: var(--surface);
-    border-top: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
-    padding: 0.5rem 2rem;
-    display: flex;
-    gap: 0.55rem;
-    overflow-x: auto;
-  }
-  .tab-btn {
-    background: transparent;
-    border: 2px solid transparent;
-    border-radius: 999px;
-    padding: 0.52rem 1.15rem;
-    font-size: 0.85rem;
-    font-weight: 700;
     color: var(--text-muted);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .tab-btn:hover { color: var(--text-primary); background: var(--surface-subtle); }
-  .tab-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-  .tab-btn[aria-selected="true"] {
-    color: var(--text-primary);
-    border-color: var(--accent-coral);
-    background: var(--surface-subtle);
-  }
-  [data-theme="dark"] .tab-btn[aria-selected="true"] {
-    color: #FFFFFF;
-    background: rgba(235, 106, 72, 0.16);
+    margin-top: 0.45rem;
   }
 
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 1.5rem 2rem;
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  @media (max-width: 900px) {
+    .grid-equal { grid-template-columns: 1fr; }
+    main { padding: 1rem 0.85rem; }
+    .window-chrome { padding: 0.55rem 0.85rem; justify-content: center; }
+    .hero-display { font-size: 1.55rem; }
   }
-  .tab-panel[hidden] { display: none; }
-  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: start; }
-  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
-  @media (max-width: 1024px) {
-    .grid-2, .grid-equal { grid-template-columns: 1fr; }
-    main { padding: 1rem; }
-    header, .nav-tabs, .window-chrome { padding-left: 1rem; padding-right: 1rem; }
-    .hero-right { text-align: left; }
-    .header-badges { justify-content: flex-start; }
-  }
+
   .card {
     background: var(--surface);
     border: 2px solid var(--text-primary);
@@ -974,73 +930,193 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .card-head {
     background: var(--slu-navy);
     color: #FFFFFF;
-    padding: 0.85rem 1.25rem;
+    padding: 0.72rem 1.1rem;
     border-bottom: 2px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     flex-wrap: wrap;
   }
   [data-theme="dark"] .card-head {
     background: linear-gradient(90deg, #1E163B 0%, #3B125E 100%);
   }
-  .card-head h2 { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; }
+  .card-head h2 { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; }
   .card-head .sub {
     font-family: var(--mono-font);
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 0.2rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 0.18rem 0.58rem;
     border-radius: 999px;
   }
+  .head-actions { display: flex; align-items: center; gap: 0.45rem; }
+  .ghost-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    padding: 0.24rem 0.72rem;
+    font-family: var(--mono-font);
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .ghost-btn:hover, .ghost-btn[aria-expanded="true"] {
+    background: var(--accent-coral);
+    border-color: var(--accent-coral);
+    color: #FFFFFF;
+  }
+
+  .chat-log {
+    min-height: 330px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: var(--surface);
+  }
+  .msg { max-width: 92%; padding: 0.85rem 1.05rem; border-radius: var(--radius-md); font-size: 0.91rem; }
+  .msg.user { align-self: flex-end; background: #002855; color: #FFFFFF; border-bottom-right-radius: 3px; }
+  [data-theme="dark"] .msg.user { background: #5B21B6; }
+  .msg.bot { align-self: flex-start; background: var(--surface-subtle); border: 1.5px solid var(--border); border-bottom-left-radius: 3px; color: var(--text-primary); }
+  .msg.fallback { background: var(--warn-bg); border-color: #F59E0B; color: var(--warn-fg); }
+  .policy-item { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border-strong); }
+  .policy-item:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  .policy-ref { font-weight: 800; font-size: 0.88rem; color: var(--accent-coral-hover); margin-bottom: 0.25rem; }
+  [data-theme="dark"] .policy-ref { color: #FCA5A5; }
+  .policy-link { display: inline-block; margin-top: 0.3rem; font-size: 0.77rem; color: var(--slu-royal); text-decoration: underline; }
+  [data-theme="dark"] .policy-link { color: #93C5FD; }
+  .msg-foot {
+    margin-top: 0.65rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .trace-inline-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: 999px;
+    padding: 0.14rem 0.55rem;
+    font-family: var(--mono-font);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .trace-inline-btn:hover { background: var(--accent-coral); color: #FFFFFF; border-color: var(--accent-coral); }
+
   .presets-bar {
-    padding: 0.85rem 1rem;
+    padding: 0.65rem 1rem;
     background: var(--surface-subtle);
-    border-bottom: 1.5px solid var(--border);
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    align-items: center;
   }
   .presets-label {
     font-family: var(--mono-font);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
-    margin-bottom: 0.5rem;
-    display: block;
+    margin-right: 0.25rem;
   }
-  .preset-chips { display: flex; flex-wrap: wrap; gap: 0.42rem; }
   .chip-btn {
     background: var(--surface);
     border: 1.5px solid var(--border-strong);
     color: var(--text-primary);
-    padding: 0.34rem 0.75rem;
+    padding: 0.3rem 0.72rem;
     border-radius: 999px;
     font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
   }
   .chip-btn:hover { background: var(--accent-coral); color: #FFFFFF; border-color: var(--accent-coral); }
-  .chat-log {
-    height: 440px;
-    overflow-y: auto;
-    padding: 1rem;
+
+  .chat-form {
     display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
     background: var(--surface);
+    border-top: 1.5px solid var(--border);
   }
-  .msg { max-width: 90%; padding: 0.85rem 1rem; border-radius: var(--radius-md); font-size: 0.89rem; }
-  .msg.user { align-self: flex-end; background: #002855; color: #FFFFFF; border-bottom-right-radius: 3px; }
-  [data-theme="dark"] .msg.user { background: #5B21B6; }
-  .msg.bot { align-self: flex-start; background: var(--surface-subtle); border: 1.5px solid var(--border); border-bottom-left-radius: 3px; color: var(--text-primary); }
-  .msg.fallback { background: var(--warn-bg); border-color: #F59E0B; color: var(--warn-fg); }
-  .msg-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+  .chat-form input {
+    flex: 1;
+    padding: 0.68rem 1rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+  }
+  .send-btn {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 2.5px solid var(--accent-coral);
+    padding: 0 1.35rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .send-btn:hover { background: var(--accent-coral); color: #FFFFFF; }
+
+  /* Collapsible On-Demand 6-Stage NLP Trace Drawer */
+  .trace-drawer { margin-top: 1rem; }
+  .trace-drawer[hidden] { display: none; }
+  .inspector-body { padding: 0.9rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  @media (max-width: 720px) { .inspector-body { grid-template-columns: 1fr; } }
+  .trace-step {
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--slu-royal);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+  }
+  .trace-step.gold { border-left-color: var(--accent-coral); }
+  .trace-step.full { grid-column: 1 / -1; }
+  .trace-step h3 {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+  }
+  .trace-step p, .trace-step code { font-size: 0.81rem; color: var(--text-primary); word-break: break-word; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-top: 0.25rem; }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--mono-font);
+    font-size: 0.72rem;
+    padding: 0.14rem 0.48rem;
+    border-radius: 4px;
+  }
+  .pill.native { background: #FEF08A; color: #713F12; border-color: #CA8A04; font-weight: 700; }
+  .pill.semantic { background: #E0F2FE; color: #0C4A6E; border-color: #0284C7; }
+
   .tag {
     display: inline-block;
-    padding: 0.16rem 0.52rem;
+    padding: 0.14rem 0.48rem;
     border-radius: 6px;
     font-family: var(--mono-font);
     font-size: 0.69rem;
@@ -1049,130 +1125,65 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .tag.intent { background: var(--info-bg); color: var(--info-fg); }
   .tag.lang { background: var(--warn-bg); color: var(--warn-fg); }
   .tag.cite { background: var(--success-bg); color: var(--success-fg); }
-  .tag.warn { background: var(--danger-bg); color: var(--danger-fg); }
-  .policy-item { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--border-strong); }
-  .policy-item:first-child { margin-top: 0.25rem; padding-top: 0; border-top: none; }
-  .policy-ref { font-weight: 800; color: var(--accent-coral-hover); }
-  [data-theme="dark"] .policy-ref { color: #FCA5A5; }
-  .policy-link { display: inline-block; margin-top: 0.25rem; font-size: 0.76rem; color: var(--slu-royal); text-decoration: underline; }
-  [data-theme="dark"] .policy-link { color: #93C5FD; }
-  .chat-form {
-    display: flex;
-    gap: 0.65rem;
-    padding: 0.85rem 1rem;
-    background: var(--surface-subtle);
-    border-top: 1.5px solid var(--border);
-  }
-  .chat-form input {
-    flex: 1;
-    padding: 0.65rem 0.95rem;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 999px;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    background: var(--surface);
-  }
-  /* Outlined Coral Pill CTA (Canva Image 3 motif) */
-  .send-btn {
-    background: var(--surface);
-    color: var(--text-primary);
-    border: 2.5px solid var(--accent-coral);
-    padding: 0 1.4rem;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.88rem;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .send-btn:hover { background: var(--accent-coral); color: #FFFFFF; }
-  .inspector-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-  .trace-step {
-    background: var(--surface-subtle);
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--slu-royal);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 0.9rem;
-  }
-  .trace-step.gold { border-left-color: var(--accent-coral); }
-  .trace-step h3 {
-    font-family: var(--mono-font);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    margin-bottom: 0.35rem;
-  }
-  .trace-step p, .trace-step code { font-size: 0.82rem; color: var(--text-primary); word-break: break-word; }
-  .pill-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
-  .pill {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    color: var(--text-primary);
-    font-family: var(--mono-font);
-    font-size: 0.74rem;
-    padding: 0.16rem 0.5rem;
-    border-radius: 4px;
-  }
-  .pill.native { background: #FEF08A; color: #713F12; border-color: #CA8A04; font-weight: 700; }
-  .pill.semantic { background: #E0F2FE; color: #0C4A6E; border-color: #0284C7; }
-  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-bottom: 1.15rem; }
   @media (max-width: 768px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
   .kpi-card {
     background: var(--slu-navy);
     color: #FFFFFF;
-    padding: 1.1rem 1rem;
+    padding: 0.95rem 0.85rem;
     border-radius: var(--radius-md);
     border: 2px solid var(--border-strong);
     border-bottom: 4px solid var(--accent-coral);
     text-align: center;
   }
-  .kpi-card .num { font-size: 1.75rem; font-weight: 900; color: var(--slu-gold-bright); line-height: 1.2; }
+  .kpi-card .num { font-size: 1.6rem; font-weight: 900; color: var(--slu-gold-bright); line-height: 1.2; }
   .kpi-card .lbl {
     font-family: var(--mono-font);
-    font-size: 0.71rem;
+    font-size: 0.69rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #E2E8F0;
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
   }
   .filter-bar {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
     align-items: center;
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 0.95rem;
     background: var(--surface);
     border: 2px solid var(--border);
     border-radius: var(--radius-md);
     margin-bottom: 1rem;
   }
-  .filter-bar label { font-family: var(--mono-font); font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+  .filter-bar label { font-family: var(--mono-font); font-size: 0.73rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
   .filter-bar input, .filter-bar select {
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.7rem;
     border: 1.5px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-primary);
     background: var(--surface);
   }
-  .filter-bar input { flex: 1; min-width: 210px; }
+  .filter-bar input { flex: 1; min-width: 190px; }
   .table-wrap { overflow-x: auto; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-md); }
-  .table-wrap.flush { border: none; border-radius: 0; max-height: 430px; overflow-y: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; color: var(--text-primary); }
+  .table-wrap.flush { border: none; border-radius: 0; max-height: 400px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; color: var(--text-primary); }
   th {
     background: var(--slu-navy);
     color: #FFFFFF;
     text-align: left;
-    padding: 0.72rem 0.85rem;
+    padding: 0.65rem 0.8rem;
     font-weight: 700;
     white-space: nowrap;
     position: sticky;
     top: 0;
   }
-  td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td { padding: 0.56rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
   tbody tr:nth-child(even) td { background: var(--surface-subtle); }
   .bar-track {
-    width: 110px;
+    width: 96px;
     height: 8px;
     background: var(--border);
     border-radius: 4px;
@@ -1182,99 +1193,128 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     margin-right: 0.4rem;
   }
   .bar-fill { background: var(--slu-royal); height: 100%; }
-  .cm-cell { text-align: center; font-weight: 700; font-size: 0.78rem; padding: 0.45rem 0.5rem; }
-  .empty-state { padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+  .cm-cell { text-align: center; font-weight: 700; font-size: 0.76rem; padding: 0.42rem 0.48rem; }
+  .empty-state { padding: 1.8rem; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  details.more-drawer {
+    margin-top: 1.25rem;
+    background: var(--surface);
+    border: 2px solid var(--text-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  [data-theme="dark"] details.more-drawer { border-color: var(--border-strong); }
+  details.more-drawer > summary {
+    padding: 0.85rem 1.15rem;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.more-drawer > summary::after { content: "Expand ▾"; font-family: var(--mono-font); font-size: 0.72rem; color: var(--accent-coral); }
+  details.more-drawer[open] > summary::after { content: "Hide ▴"; }
+  .drawer-inner { padding: 1rem; border-top: 1.5px solid var(--border); }
+
   footer {
     text-align: center;
-    padding: 1rem;
+    padding: 0.85rem 1rem;
     font-family: var(--mono-font);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted);
     background: var(--surface);
     border-top: 2px solid var(--border);
-    margin-top: 2rem;
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<div class="window-chrome">
-  <div class="mac-dots" aria-hidden="true">
-    <span class="dot r"></span>
-    <span class="dot y"></span>
-    <span class="dot g"></span>
+<header class="window-chrome">
+  <div class="chrome-left">
+    <div class="mac-dots" aria-hidden="true">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+    </div>
+    <span class="brand-mini">SLU eGovernance</span>
   </div>
-  <div class="url-pill">slu://egovernance-portal/ai-nomally &bull; graph-grid v3</div>
-  <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark Glow Mode</button>
-</div>
 
-<header>
-  <div class="hero-left">
-    <p class="mono-kicker">A digitized collection of 52 verified SLU Student Handbook &amp; URO policies plus 176 CAR lexicon entries engineered with zero hallucination.</p>
-    <p class="hero-subline">SLU Baguio SAMCIS &bull; CSE 30 NLP &bull; Group 2 – AiNomally &bull; Prof. Dalos D. Miguel</p>
-  </div>
-  <div class="hero-right">
-    <div class="hero-display">welcome to the SLU <strong>brain</strong></div>
-    <div class="header-badges" id="header-badges"></div>
-  </div>
+  <nav class="nav-pills" role="tablist" aria-label="SLU Portal Views">
+    <button class="tab-btn" role="tab" id="btn-chat" aria-controls="tab-chat" aria-selected="true" tabindex="0">Chat</button>
+    <button class="tab-btn" role="tab" id="btn-lexicon" aria-controls="tab-lexicon" aria-selected="false" tabindex="-1">CAR Lexicon (176)</button>
+    <button class="tab-btn" role="tab" id="btn-ml" aria-controls="tab-ml" aria-selected="false" tabindex="-1">Data &amp; ML</button>
+  </nav>
+
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark Glow</button>
 </header>
 
-<nav class="nav-tabs" role="tablist" aria-label="SLU eGovernance Portal Sections">
-  <button class="tab-btn" role="tab" id="btn-chat" aria-controls="tab-chat" aria-selected="true" tabindex="0">1. Live Chatbot &amp; NLP Inspector</button>
-  <button class="tab-btn" role="tab" id="btn-lexicon" aria-controls="tab-lexicon" aria-selected="false" tabindex="-1">2. CAR &amp; SLU Lexicon (176)</button>
-  <button class="tab-btn" role="tab" id="btn-corpus" aria-controls="tab-corpus" aria-selected="false" tabindex="-1">3. Corpus &amp; BoW Analytics</button>
-  <button class="tab-btn" role="tab" id="btn-ml" aria-controls="tab-ml" aria-selected="false" tabindex="-1">4. ML Benchmarks &amp; Ablation</button>
-</nav>
-
 <main id="main-content">
-  <!-- TAB 1: LIVE CHATBOT & NLP PIPELINE -->
+  <!-- TAB 1: SIMPLIFIED CHAT-FIRST STUDENT ASSISTANT -->
   <section id="tab-chat" class="tab-panel" role="tabpanel" aria-labelledby="btn-chat">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-head">
-          <h2>SLU Student Support Assistant (Probabilistic ML + Lexicon + TF-IDF)</h2>
-          <span class="sub">EN &bull; Taglish &bull; ilo &bull; kne &bull; ibl</span>
-        </div>
-        <div class="presets-bar">
-          <span class="presets-label">Try Flagship Niche Handbook, Multilingual &amp; Safety Queries:</span>
-          <div class="preset-chips" id="preset-chips"></div>
-        </div>
-        <div id="chat-box" class="chat-log" role="log" aria-live="polite" aria-label="Chatbot conversation"></div>
-        <form class="chat-form" id="chat-form">
-          <label for="user-input" class="sr-only">Enter student question</label>
-          <input type="text" id="user-input" maxlength="400" autocomplete="off" placeholder="Ask about Latin honors, dropped vs. permanently dropped, TOR, shifting, or CAR terms...">
-          <button type="submit" class="send-btn">Send &rarr;</button>
-        </form>
+    <div class="chat-shell">
+      <div class="hero-simple">
+        <h1 class="hero-display">SLU student <strong>assistant</strong></h1>
+        <p class="hero-sub">52 Verified SLU Handbook &amp; URO Policies &bull; English &bull; Taglish &bull; Ilocano &bull; Kankanaey &bull; Ibaloi</p>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h2>Live 6-Stage NLP + ML Execution Trace</h2>
-          <span class="sub">Py &harr; JS Parity Verified</span>
+          <h2>Ask an SLU Policy Question</h2>
+          <div class="head-actions">
+            <button type="button" id="trace-toggle" class="ghost-btn" aria-expanded="false" aria-controls="trace-drawer">NLP Trace &#9662;</button>
+            <button type="button" id="clear-chat" class="ghost-btn">Clear</button>
+          </div>
         </div>
-        <div id="inspector-content" class="inspector-body" aria-live="polite"></div>
+
+        <div id="chat-box" class="chat-log" role="log" aria-live="polite" aria-label="Chatbot conversation"></div>
+
+        <div class="presets-bar">
+          <span class="presets-label">Try:</span>
+          <div id="preset-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+        </div>
+
+        <form class="chat-form" id="chat-form">
+          <label for="user-input" class="sr-only">Enter student question</label>
+          <input type="text" id="user-input" maxlength="400" autocomplete="off" placeholder="Ask about Latin honors, dropped vs. permanent FDA, shifting, TOR, or CAR terms...">
+          <button type="submit" class="send-btn">Ask &rarr;</button>
+        </form>
+      </div>
+
+      <!-- ON-DEMAND 6-STAGE NLP + ML EXECUTION TRACE -->
+      <div id="trace-drawer" class="trace-drawer" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>6-Stage NLP + ML Execution Trace</h2>
+            <span class="sub">Client-Side &bull; Py &harr; JS Parity Verified</span>
+          </div>
+          <div id="inspector-content" class="inspector-body" aria-live="polite"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: MULTILINGUAL ELECTRONIC LEXICON -->
+  <!-- TAB 2: MULTILINGUAL CAR & SLU LEXICON -->
   <section id="tab-lexicon" class="tab-panel" role="tabpanel" aria-labelledby="btn-lexicon" hidden>
     <div class="kpi-row" id="lex-kpis"></div>
     <div class="filter-bar">
       <label for="lex-search">Search:</label>
-      <input type="search" id="lex-search" placeholder="Search lemma, root, English/Filipino gloss, or ID (e.g., laude, liway, samcis, agadal, inayan)...">
+      <input type="search" id="lex-search" placeholder="Search lemma, root, gloss, or ID (e.g., laude, liway, samcis, agadal, inayan)...">
       <label for="lex-lang">Language:</label>
       <select id="lex-lang">
         <option value="ALL">All Languages (176 Entries)</option>
-        <option value="en-SLU">SLU Institutional Acronyms &amp; Honors (en-SLU)</option>
+        <option value="en-SLU">SLU Acronyms &amp; Honors (en-SLU)</option>
         <option value="tl-SLU">Campus Taglish / Baguio Variant (tl-SLU / kne-tl)</option>
-        <option value="ilo">CAR Local: Ilocano (ilo)</option>
-        <option value="kne">CAR Local: Northern Kankanaey (kne)</option>
-        <option value="ibl">CAR Local: Ibaloi (ibl)</option>
+        <option value="ilo">Ilocano (ilo)</option>
+        <option value="kne">Northern Kankanaey (kne)</option>
+        <option value="ibl">Ibaloi (ibl)</option>
       </select>
     </div>
     <div class="table-wrap">
@@ -1288,7 +1328,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <th>Root &amp; Affix</th>
             <th>English / Institutional Gloss</th>
             <th>Filipino Gloss</th>
-            <th>Intent Mapping</th>
+            <th>Intent</th>
           </tr>
         </thead>
         <tbody id="lex-tbody"></tbody>
@@ -1296,80 +1336,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- TAB 3: CORPUS & BOW ANALYTICS -->
-  <section id="tab-corpus" class="tab-panel" role="tabpanel" aria-labelledby="btn-corpus" hidden>
-    <div class="kpi-row" id="corpus-kpis"></div>
-    <div class="grid-equal" style="margin-bottom: 1.5rem;">
-      <div class="card">
-        <div class="card-head">
-          <h2>Verified Midterm Top 30 Bag of Words (corpus_bow_summary.csv)</h2>
-          <span class="sub">624 Tokens &bull; 426 Stems &bull; semester=8</span>
-        </div>
-        <div class="table-wrap flush">
-          <table>
-            <thead><tr><th>Rank</th><th>Stem / Lemma</th><th>Freq</th><th>Coverage (%)</th></tr></thead>
-            <tbody id="bow-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2>Verified Recurring Midterm Bigrams (n=2, freq &ge; 2)</h2>
-          <span class="sub">19 Real Collocations (preprocessed_tokens.json)</span>
-        </div>
-        <div class="table-wrap flush">
-          <table>
-            <thead><tr><th>#</th><th>Bigram Collocation</th><th>Freq</th></tr></thead>
-            <tbody id="bigram-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>Expanded Multi-Layer Annotated Corpus (350 Balanced Docs &bull; 10 Intents)</h2>
-        <span class="sub">Transparent Source_Type Provenance</span>
-      </div>
-      <div class="filter-bar" style="margin:0;border:none;border-bottom:1px solid var(--border);border-radius:0;">
-        <label for="doc-search">Filter:</label>
-        <input type="search" id="doc-search" placeholder="Search document text, reference, or acronym...">
-        <label for="doc-intent">Intent:</label>
-        <select id="doc-intent"><option value="ALL">All 10 Intents (350 Docs)</option></select>
-        <label for="doc-lang">Register:</label>
-        <select id="doc-lang">
-          <option value="ALL">All Registers</option>
-          <option value="EN">EN</option>
-          <option value="TL-EN">TL-EN</option>
-          <option value="CAR-TL-EN">CAR-TL-EN</option>
-        </select>
-      </div>
-      <div class="table-wrap flush" style="max-height: 460px;">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Provenance &amp; Reference</th>
-              <th>Intent</th>
-              <th>Register</th>
-              <th>Cleaned Document Text</th>
-            </tr>
-          </thead>
-          <tbody id="corpus-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: ML BENCHMARKS & ABLATION STUDY -->
+  <!-- TAB 3: ML BENCHMARKS, ABLATION & CORPUS DATA (FOR EVALUATORS) -->
   <section id="tab-ml" class="tab-panel" role="tabpanel" aria-labelledby="btn-ml" hidden>
     <div class="kpi-row" id="ml-kpis"></div>
-    <div class="grid-equal" style="margin-bottom: 1.5rem;">
+    <div class="grid-equal" style="margin-bottom: 1.25rem;">
       <div class="card">
         <div class="card-head">
-          <h2>Stratified 5-Fold Cross-Validation (350 Balanced Docs)</h2>
-          <span class="sub">Leak-Free Fold-Local Sublinear TF-IDF</span>
+          <h2>Stratified 5-Fold CV (350 Balanced Docs)</h2>
+          <span class="sub">Fold-Local Sublinear TF-IDF</span>
         </div>
         <div class="table-wrap flush">
           <table>
@@ -1381,12 +1355,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       <div class="card">
         <div class="card-head">
-          <h2>4-Stage Held-Out Retrieval Ablation (75 Unseen Queries)</h2>
+          <h2>4-Stage Held-Out Ablation (75 Unseen)</h2>
           <span class="sub">Zero Train/Test Leakage</span>
         </div>
         <div class="table-wrap flush">
           <table>
-            <thead><tr><th>Pipeline Stage</th><th>Top-1</th><th>Top-3</th><th>MRR</th><th>OOD Reject</th><th>FP-CAR</th></tr></thead>
+            <thead><tr><th>Pipeline Stage</th><th>Top-1</th><th>Top-3</th><th>MRR</th><th>OOD</th><th>FP-CAR</th></tr></thead>
             <tbody id="ablation-tbody"></tbody>
           </table>
         </div>
@@ -1395,18 +1369,86 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="card">
       <div class="card-head">
-        <h2>Best Classifier 10&times;10 Confusion Matrix (Stratified 5-Fold Aggregate)</h2>
+        <h2>Best Classifier 10&times;10 Confusion Matrix</h2>
         <span class="sub" id="cm-model-badge"></span>
       </div>
       <div class="table-wrap flush" style="max-height:none;">
         <table id="cm-table"></table>
       </div>
     </div>
+
+    <details class="more-drawer">
+      <summary>Corpus Analytics &amp; Verified Midterm Bag of Words (350 Docs &bull; Top 30 BoW &bull; 19 Bigrams)</summary>
+      <div class="drawer-inner">
+        <div class="kpi-row" id="corpus-kpis"></div>
+        <div class="grid-equal" style="margin-bottom: 1.25rem;">
+          <div class="card">
+            <div class="card-head">
+              <h2>Verified Midterm Top 30 BoW</h2>
+              <span class="sub">624 Tokens &bull; 426 Stems</span>
+            </div>
+            <div class="table-wrap flush">
+              <table>
+                <thead><tr><th>Rank</th><th>Stem</th><th>Freq</th><th>Coverage</th></tr></thead>
+                <tbody id="bow-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Verified Midterm Bigrams (freq &ge; 2)</h2>
+              <span class="sub">19 Real Collocations</span>
+            </div>
+            <div class="table-wrap flush">
+              <table>
+                <thead><tr><th>#</th><th>Bigram</th><th>Freq</th></tr></thead>
+                <tbody id="bigram-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Annotated Corpus Explorer (350 Docs &bull; 10 Intents)</h2>
+            <span class="sub">Source_Type Provenance</span>
+          </div>
+          <div class="filter-bar" style="margin:0;border:none;border-bottom:1px solid var(--border);border-radius:0;">
+            <label for="doc-search">Filter:</label>
+            <input type="search" id="doc-search" placeholder="Search text, reference, or acronym...">
+            <label for="doc-intent">Intent:</label>
+            <select id="doc-intent"><option value="ALL">All 10 Intents</option></select>
+            <label for="doc-lang">Register:</label>
+            <select id="doc-lang">
+              <option value="ALL">All</option>
+              <option value="EN">EN</option>
+              <option value="TL-EN">TL-EN</option>
+              <option value="CAR-TL-EN">CAR-TL-EN</option>
+            </select>
+          </div>
+          <div class="table-wrap flush" style="max-height: 380px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Provenance &amp; Reference</th>
+                  <th>Intent</th>
+                  <th>Register</th>
+                  <th>Cleaned Text</th>
+                </tr>
+              </thead>
+              <tbody id="corpus-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 </main>
 
 <footer>
-  Saint Louis University &bull; Department of Computer Science (SAMCIS) &bull; CSE 30: CS Special Topics (NLP) &bull; Group 2 – AiNomally
+  Saint Louis University (SAMCIS) &bull; CSE 30 NLP &bull; Group 2 – AiNomally &bull; 100% Client-Side Privacy (RA 10173)
 </footer>
 
 <script id="slu-portal-bundle" type="application/json">__PORTAL_BUNDLE_JSON__</script>
@@ -1416,15 +1458,6 @@ __ENGINE_JS_CODE__
 // ============================================================================
 // SAFE DOM HELPERS (ZERO RAW USER INPUT IN innerHTML)
 // ============================================================================
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -1436,17 +1469,27 @@ const PORTAL_BUNDLE = JSON.parse(document.getElementById("slu-portal-bundle").te
 const ENGINE = createSLUChatbotEngine(PORTAL_BUNDLE);
 
 const PRESET_QUERIES = [
-  { label: "Latin Honors: Summa / Magna / Cum Laude GWA", q: "What are the specific grades you need for Summa, Magna, and Cum Laude Latin honors at SLU?" },
-  { label: "Absences: Dropped vs. Permanently Dropped (FDA)", q: "How many absences do I have in MWF or TTh classes before I become dropped vs. permanently dropped?" },
-  { label: "3 Consecutive Absences & OSAS Slip", q: "What happens if I am absent for 3 consecutive meetings in my class?" },
-  { label: "Promissory Note & Exam Permit", q: "Paano kumuha ng Finance Promissory Note para makakuha ng exam permit?" },
-  { label: "Petition Class & Short Term Load", q: "How do graduating students open a Petition Class or enroll in the 6-week Short Term?" },
-  { label: "Taglish: SAMCIS to SEAIT Shifting & QE", q: "Pwede mag tanong? Paano po ba process ng shifting from SAMCIS to SEAIT or SONAHBS? May qualifying exams po ba ulit?" },
-  { label: "Ilocano: Agadal, 20% FDA & Exam Rules", q: "Naimbag a bigat! Agadal ak idiay SAMCIS—mano a porsiento ti absent sakbay ma-FDA?" },
-  { label: "Kankanaey: Gawis & Inayan Plagiarism", q: "Gawis ay agsapa! Inayan ti plagiarism ken cheating sa exam, ania parusa ti Disciplinary Board?" },
-  { label: "Privacy: Freedom Wall Cyberbullying", q: "May parusa po ba kapag may nag-post ng cyberbullying, libel, at private info under RA 10173 sa Freedom Wall?" },
-  { label: "OOD Safety Test: Unrelated Query", q: "What is the best recipe for Baguio strawberry sinigang?" }
+  { label: "Latin Honors GWA", q: "What are the specific grades you need for Summa, Magna, and Cum Laude Latin honors at SLU?" },
+  { label: "Dropped vs. Permanent FDA", q: "How many absences do I have before I become dropped vs. permanently dropped?" },
+  { label: "SAMCIS → SEAIT Shifting", q: "Paano po process ng shifting from SAMCIS to SEAIT? May QE ba?" },
+  { label: "Ilocano: Absences / FDA", q: "Naimbag a bigat! Agadal ak idiay SAMCIS—mano absent sakbay ma-FDA?" },
+  { label: "Kankanaey: Academic Integrity", q: "Gawis ay agsapa! Inayan ti plagiarism ken cheating, ania parusa?" }
 ];
+
+function setTraceOpen(open) {
+  const drawer = document.getElementById("trace-drawer");
+  const btn = document.getElementById("trace-toggle");
+  drawer.hidden = !open;
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.textContent = open ? "NLP Trace \u25B4" : "NLP Trace \u25BE";
+}
+
+function appendWelcomeMessage() {
+  const box = document.getElementById("chat-box");
+  const wrapper = el("div", "msg bot");
+  wrapper.appendChild(el("p", "", "Hello, Louisian! Ask me in English, Taglish, Ilocano, Northern Kankanaey, or Ibaloi about SLU Latin honors, absences & FDA, shifting, TOR, tuition, or campus rules. Everything runs privately inside your browser."));
+  box.appendChild(wrapper);
+}
 
 function appendChatMessage(role, textOrRes) {
   const box = document.getElementById("chat-box");
@@ -1456,33 +1499,22 @@ function appendChatMessage(role, textOrRes) {
     wrapper.appendChild(el("div", "", textOrRes));
   } else {
     const res = textOrRes;
-    const meta = el("div", "msg-meta");
-    meta.appendChild(el("span", "tag " + (res.is_fallback ? "warn" : "intent"), "Intent: " + res.predicted_intent));
-    meta.appendChild(el("span", "tag lang", "Register: " + res.code_switching));
-    if (res.ml_intent && !res.is_greeting && !res.is_fallback) {
-      meta.appendChild(el("span", "tag cite", "ML: " + res.ml_intent + " (" + Math.round(res.ml_confidence * 100) + "%)"));
-    }
-    if (!res.is_greeting && !res.is_fallback) {
-      meta.appendChild(el("span", "tag cite", "Confidence: " + res.confidence.toFixed(2)));
-    }
-    wrapper.appendChild(meta);
-
     if (res.is_greeting || res.is_fallback) {
       wrapper.appendChild(el("p", "", res.synthesized_response));
     } else {
       if (res.car_greeting) {
         const gEl = el("p", "", res.car_greeting);
         gEl.style.fontWeight = "700";
-        gEl.style.marginBottom = "0.35rem";
+        gEl.style.marginBottom = "0.4rem";
         wrapper.appendChild(gEl);
       }
       const chosen = res.chosen_documents || res.top_documents.slice(0, 2);
       for (const d of chosen) {
         const item = el("div", "policy-item");
-        item.appendChild(el("div", "policy-ref", "[" + d.section_ref + "] (Score " + d.final_score.toFixed(2) + ")"));
+        item.appendChild(el("div", "policy-ref", d.section_ref));
         item.appendChild(el("p", "", d.raw_text));
         if (d.source_url && /^https:\/\//.test(d.source_url)) {
-          const link = el("a", "policy-link", "Official Source: " + d.source_url);
+          const link = el("a", "policy-link", "Official SLU Reference ↗");
           link.href = d.source_url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -1491,6 +1523,21 @@ function appendChatMessage(role, textOrRes) {
         wrapper.appendChild(item);
       }
     }
+
+    const foot = el("div", "msg-foot");
+    const summary = res.is_greeting
+      ? "Greeting · " + res.code_switching
+      : (res.is_fallback ? "Out-of-Domain Safety Gate" : res.predicted_intent + " · " + res.code_switching);
+    foot.appendChild(el("span", "", summary));
+    const traceBtn = el("button", "trace-inline-btn", "Inspect NLP Trace");
+    traceBtn.type = "button";
+    traceBtn.addEventListener("click", () => {
+      renderInspector(res);
+      setTraceOpen(true);
+      document.getElementById("trace-drawer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    foot.appendChild(traceBtn);
+    wrapper.appendChild(foot);
   }
   box.appendChild(wrapper);
   box.scrollTop = box.scrollHeight;
@@ -1500,13 +1547,13 @@ function renderInspector(res) {
   const box = document.getElementById("inspector-content");
   box.textContent = "";
 
-  const mkStep = (title, isGold) => {
-    const step = el("div", "trace-step" + (isGold ? " gold" : ""));
+  const mkStep = (title, cls) => {
+    const step = el("div", "trace-step" + (cls ? " " + cls : ""));
     step.appendChild(el("h3", "", title));
     return step;
   };
 
-  const s1 = mkStep("Stage 1 • Raw Query, Register & ML Intent");
+  const s1 = mkStep("Stage 1 • Register & ML Classification", "full");
   const s1Meta = el("p");
   s1Meta.appendChild(el("strong", "", "Register: "));
   s1Meta.appendChild(el("code", "", res.code_switching));
@@ -1515,18 +1562,18 @@ function renderInspector(res) {
   s1Meta.appendChild(el("code", "", res.predicted_intent));
   if (res.ml_intent) {
     s1Meta.appendChild(document.createTextNode(" | "));
-    s1Meta.appendChild(el("strong", "", "NB Classifier: "));
+    s1Meta.appendChild(el("strong", "", "SVM Classifier: "));
     s1Meta.appendChild(el("code", "", res.ml_intent + " (" + (res.ml_confidence * 100).toFixed(1) + "%)"));
   }
   s1.appendChild(s1Meta);
   s1.appendChild(el("p", "", '"' + res.raw_query + '"'));
   box.appendChild(s1);
 
-  const s2 = mkStep("Stage 2 • Acronym-Safe Text Cleaning (data_cleaning.py)");
+  const s2 = mkStep("Stage 2 • Acronym-Safe Text Cleaning");
   s2.appendChild(el("code", "", res.cleaned_query));
   box.appendChild(s2);
 
-  const s3 = mkStep("Stage 3 • Guarded Bilingual & CAR Lemmatization");
+  const s3 = mkStep("Stage 3 • Guarded Bilingual & CAR Stems");
   const p3 = el("div", "pill-list");
   if (res.stems.length) {
     res.stems.forEach(st => p3.appendChild(el("span", "pill", st)));
@@ -1536,7 +1583,7 @@ function renderInspector(res) {
   s3.appendChild(p3);
   box.appendChild(s3);
 
-  const s4 = mkStep("Stage 4 • Extracted Contiguous Bigrams (n=2)");
+  const s4 = mkStep("Stage 4 • Contiguous Bigrams (n=2)");
   const p4 = el("div", "pill-list");
   if (res.bigrams.length) {
     res.bigrams.forEach(bg => p4.appendChild(el("span", "pill", bg)));
@@ -1546,20 +1593,20 @@ function renderInspector(res) {
   s4.appendChild(p4);
   box.appendChild(s4);
 
-  const s5 = mkStep("Stage 5 • Matched SLU & CAR Lexicon (Native vs. Semantic)", true);
+  const s5 = mkStep("Stage 5 • SLU & CAR Lexicon Matches", "gold");
   const p5 = el("div", "pill-list");
   if (res.matched_lexicon.length) {
     res.matched_lexicon.forEach(e => {
       const cls = e.match_type === "native" ? "pill native" : "pill semantic";
-      p5.appendChild(el("span", cls, e.lexicon_id + ": " + e.lemma + " (" + e.lang + ", " + e.match_type + ") → " + e.en_gloss));
+      p5.appendChild(el("span", cls, e.lemma + " (" + e.lang + ", " + e.match_type + ") → " + e.en_gloss));
     });
   } else {
-    p5.appendChild(el("em", "", "General vocabulary (no specialized lexicon trigger)"));
+    p5.appendChild(el("em", "", "General vocabulary"));
   }
   s5.appendChild(p5);
   box.appendChild(s5);
 
-  const s6 = mkStep("Stage 6 • Top Ranked Policy Documents (Hybrid Score)");
+  const s6 = mkStep("Stage 6 • Top Ranked SLU Policies (Hybrid Score)", "full");
   if (res.top_documents.length) {
     res.top_documents.forEach((d, idx) => {
       const row = el("p");
@@ -1568,7 +1615,7 @@ function renderInspector(res) {
       s6.appendChild(row);
     });
   } else {
-    s6.appendChild(el("p", "", res.is_greeting ? "Handled directly by multilingual greeting handler." : "Safely rejected by OOD confidence gate (no policy hallucination)."));
+    s6.appendChild(el("p", "", res.is_greeting ? "Handled directly by multilingual greeting handler." : "Safely rejected by OOD confidence gate (zero hallucination)."));
   }
   box.appendChild(s6);
 }
@@ -1589,16 +1636,7 @@ function renderStaticDashboards() {
   const bestCv = ev.stratified_5fold_cv[bestName];
   const fullAb = ev.heldout_ablation.D_full_hybrid;
 
-  // Header badges
-  const hb = document.getElementById("header-badges");
-  [
-    ["Finals Verified Build", "h-badge gold"],
-    [PORTAL_BUNDLE.policies.length + " Official Policies", "h-badge"],
-    [PORTAL_BUNDLE.lexicon.length + " SLU & CAR Lexicon Entries", "h-badge"],
-    ["5-Fold CV F1: " + (bestCv.macro_f1 * 100).toFixed(1) + "%", "h-badge"]
-  ].forEach(([txt, cls]) => hb.appendChild(el("span", cls, txt)));
-
-  // Preset chips
+  // Preset chips (5 concise high-value prompts)
   const chips = document.getElementById("preset-chips");
   PRESET_QUERIES.forEach(item => {
     const b = el("button", "chip-btn", item.label);
@@ -1612,10 +1650,10 @@ function renderStaticDashboards() {
   PORTAL_BUNDLE.lexicon.forEach(e => { langCounts[e.lang] = (langCounts[e.lang] || 0) + 1; });
   const lk = document.getElementById("lex-kpis");
   [
-    [PORTAL_BUNDLE.lexicon.length, "Total Verified Lexicon Entries"],
-    [(langCounts["en-SLU"] || 0) + (langCounts["tl-SLU"] || 0) + (langCounts["kne-tl"] || 0), "SLU Acronyms & Campus Taglish"],
-    [(langCounts.ilo || 0) + " / " + (langCounts.kne || 0), "Ilocano (ilo) / Kankanaey (kne)"],
-    [langCounts.ibl || 0, "Ibaloi (ibl) Regional Entries"]
+    [PORTAL_BUNDLE.lexicon.length, "Total Lexicon Entries"],
+    [(langCounts["en-SLU"] || 0) + (langCounts["tl-SLU"] || 0) + (langCounts["kne-tl"] || 0), "SLU & Taglish"],
+    [(langCounts.ilo || 0) + " / " + (langCounts.kne || 0), "Ilocano / Kankanaey"],
+    [langCounts.ibl || 0, "Ibaloi (ibl)"]
   ].forEach(([n, l]) => {
     const c = el("div", "kpi-card");
     c.appendChild(el("div", "num", n));
@@ -1626,10 +1664,10 @@ function renderStaticDashboards() {
   // Corpus KPIs
   const ck = document.getElementById("corpus-kpis");
   [
-    [ms.totalDocuments + " → " + ev.corpus_summary.total_documents, "Midterm → Finals Annotated Docs"],
-    [ms.totalTokens, "Midterm Filtered Content Tokens"],
-    [ms.uniqueStems, "Midterm Verified Unique Stems"],
-    [ev.corpus_summary.code_switching_counts["CAR-TL-EN"] || 0, "Expanded CAR-TL-EN Corpus Docs"]
+    [ms.totalDocuments + " → " + ev.corpus_summary.total_documents, "Midterm → Finals Docs"],
+    [ms.totalTokens, "Midterm Tokens"],
+    [ms.uniqueStems, "Midterm Unique Stems"],
+    [ev.corpus_summary.code_switching_counts["CAR-TL-EN"] || 0, "CAR-TL-EN Docs"]
   ].forEach(([n, l]) => {
     const c = el("div", "kpi-card");
     c.appendChild(el("div", "num", n));
@@ -1678,10 +1716,10 @@ function renderStaticDashboards() {
   // ML KPIs
   const mk = document.getElementById("ml-kpis");
   [
-    [(bestCv.macro_f1 * 100).toFixed(2) + "%", "Best 5-Fold CV Macro F1 (" + bestName.split(" ")[0] + ")"],
-    [(fullAb.top1_policy_accuracy * 100).toFixed(1) + "%", "Held-Out Unseen Top-1 Accuracy"],
-    [fullAb.mrr.toFixed(4), "Held-Out Mean Reciprocal Rank"],
-    [(fullAb.ood_rejection_rate * 100).toFixed(0) + "% / 0%", "OOD Rejection / FP-CAR Rate"]
+    [(bestCv.macro_f1 * 100).toFixed(2) + "%", "5-Fold CV F1 (" + bestName.split(" ")[0] + " SVM)"],
+    [(fullAb.top1_policy_accuracy * 100).toFixed(1) + "%", "Unseen Top-1 Accuracy"],
+    [fullAb.mrr.toFixed(4), "Held-Out MRR"],
+    [(fullAb.ood_rejection_rate * 100).toFixed(0) + "% / 0%", "OOD Reject / FP-CAR"]
   ].forEach(([n, l]) => {
     const c = el("div", "kpi-card");
     c.appendChild(el("div", "num", n));
@@ -1848,6 +1886,17 @@ window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("doc-intent").addEventListener("change", renderCorpusTable);
   document.getElementById("doc-lang").addEventListener("change", renderCorpusTable);
 
+  document.getElementById("trace-toggle").addEventListener("click", () => {
+    const isHidden = document.getElementById("trace-drawer").hidden;
+    setTraceOpen(isHidden);
+  });
+
+  document.getElementById("clear-chat").addEventListener("click", () => {
+    document.getElementById("chat-box").textContent = "";
+    appendWelcomeMessage();
+    setTraceOpen(false);
+  });
+
   document.getElementById("chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const inp = document.getElementById("user-input");
@@ -1856,23 +1905,23 @@ window.addEventListener("DOMContentLoaded", () => {
     processQuery(q);
   });
 
-  // Theme toggle (Light Graph-Paper <-> Dark Neon-Glow Grid)
   const themeBtn = document.getElementById("theme-toggle");
   themeBtn.addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     if (isDark) {
       document.documentElement.removeAttribute("data-theme");
       themeBtn.setAttribute("aria-pressed", "false");
-      themeBtn.textContent = "Dark Glow Mode";
+      themeBtn.textContent = "Dark Glow";
     } else {
       document.documentElement.setAttribute("data-theme", "dark");
       themeBtn.setAttribute("aria-pressed", "true");
-      themeBtn.textContent = "Paper Grid Mode";
+      themeBtn.textContent = "Paper Grid";
     }
   });
 
-  // Populate initial trace with Latin Honors GWA showcase query
-  processQuery(PRESET_QUERIES[0].q);
+  // Start clean with warm greeting; pre-populate hidden NLP inspector silently
+  appendWelcomeMessage();
+  renderInspector(ENGINE.answerQuery(PRESET_QUERIES[0].q, 3));
 });
 </script>
 </body>
@@ -1911,7 +1960,7 @@ def build_portal():
     with open(dist_toml, "w", encoding="utf-8") as f:
         f.write(NETLIFY_TOML)
 
-    print(f"[OK] Built hardened 4-tab portal -> {root_html} ({len(html):,} bytes)")
+    print(f"[OK] Built simplified Chat-first portal -> {root_html} ({len(html):,} bytes)")
     print(f"[OK] Built production deploy bundle -> {dist_html} + {dist_toml}")
 
 

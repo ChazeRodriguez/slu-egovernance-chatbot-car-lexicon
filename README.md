@@ -30,14 +30,15 @@ python3 scripts/build_all.py
 | `scripts/data_preprocessing.py` | Stage 3 tokenizer, 265-word stopwords, guarded lemmatizer, Top 30 BoW (`semester=8`), 19 bigrams |
 | `scripts/car_morphology.py` | Guarded English, Filipino & CAR (`ilo`, `kne`, `ibl`) morphological analyzer |
 | `scripts/train_and_evaluate.py` | Pure-Python Linear SVM, Multinomial NB, L2 Logistic Regression + leak-free Stratified 5-Fold CV + 4-stage held-out ablation study |
-| `scripts/build_portal.py` | Single-source builder compiling verified policies, lexicon & serialized ML weights into Canva `EAG-QJ6Vos4` Light Graph-Paper + Dark Neon-Glow `slu_egovernance_chatbot_ui.html` and `dist/` |
+| `scripts/build_portal.py` | Single-source builder compiling verified policies, lexicon & serialized ML weights into the simplified Chat-first Canva `EAG-QJ6Vos4` Light Graph-Paper + Dark Neon-Glow `slu_egovernance_chatbot_ui.html` and `dist/` |
 | `scripts/generate_charts.py` | High-DPI Pillow chart generator (`charts/*.png` + `charts/tv_*.png`) |
 | `slu_chatbot_engine.py` | Hardened CLI & hybrid sublinear TF-IDF + Lexicon + Probabilistic SVM ML + Comparative Synthesis chatbot engine (`--dataset auto\|midterm\|expanded`, `--query`, `--evaluate`, `--interactive`) |
-| `slu_egovernance_chatbot_ui.html` | Hardened, XSS-free, WCAG 2.1 AA 4-tab Canva `EAG-QJ6Vos4` interactive web portal |
+| `slu_egovernance_chatbot_ui.html` | Simplified Chat-first, XSS-free, WCAG 2.1 AA Canva `EAG-QJ6Vos4` student web application (collapsible 6-Stage NLP Trace + CAR Lexicon & Data/ML views) |
 | `dist/` | Static deployment bundle (`index.html` + `netlify.toml` security headers) |
 | `tests/` | Automated unit, regression, classifier, Python↔Node.js parity, and XSS security tests (`22` tests) |
-| `scripts/build_presentation.py` | Dual builder for the 22-slide Canva Grid Classroom TV Google Slides deck, local `.pptx`, and timed 5-speaker script (`--pptx-only`) |
-| `presentation/` | Local PowerPoint (`Group2_AiNomally_CSE30_Deck.pptx`), timed 15–20 min 5-speaker script (`speaker_script_15_20min.md`), Panel Defense Q&A (`defense_qa_cheatsheet.md`), and portal QR (`portal_qr.png`) |
+| `scripts/build_presentation.py` | Dual builder for the 10-slide 8-Minute (`5 × 1:20`) Canva Grid Google Slides deck, local `.pptx`, and timed 5-speaker script (`--pptx-only`) |
+| `presentation/` | Local PowerPoint (`Group2_AiNomally_CSE30_Deck.pptx`), timed 8-min 5-speaker script (`speaker_script_8min.md`), Panel Defense Q&A (`defense_qa_cheatsheet.md`), and portal QR (`portal_qr.png`) |
+| `docs/` & `submission/` | Requirement-Related Activity Deployment Plan (`docs/requirement_activity_deployment_plan.md` + PDF), synced Research Paper (PDF/DOCX), 8-Min Slides PDF, and verified Finals ZIP bundle |
 
 ---
 
